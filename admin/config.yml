@@ -1,0 +1,56 @@
+# =============================================================================
+# ملف إعدادات لوحة التحكم - NASHWAN CODE (Sveltia CMS)
+# المسار داخل المستودع: admin/config.yml
+# =============================================================================
+
+backend:
+  name: github
+  repo: nashwanonly11/nashwanonly11.github.io
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+locale: "ar"
+
+collections:
+  - name: "site_data"
+    label: "محتوى الموقع الرئيسي"
+    files:
+      - name: "content"
+        label: "البيانات الشخصية والمشاريع"
+        file: "data/content.json"
+        fields:
+          - label: "النبذة التعريفية (بالعربية)"
+            name: "bio_ar"
+            widget: "text"
+            hint: "تظهر في قسم الهيرو وقسم من أنا باللغة العربية."
+
+          - label: "النبذة التعريفية (بالإنكليزية)"
+            name: "bio_en"
+            widget: "text"
+            hint: "تظهر عند تحويل الموقع إلى اللغة الإنكليزية."
+
+          - label: "البريد الإلكتروني"
+            name: "email"
+            widget: "string"
+            hint: "يُحدث تلقائياً في زر النسخ وجميع روابط البريد بالموقع."
+
+          - label: "رقم واتساب (بصيغة دولية بدون +)"
+            name: "whatsapp"
+            widget: "string"
+            hint: "مثال: 963934111954"
+
+          - label: "المشاريع المميزة"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title_ar}} — {{fields.badge}}"
+            fields:
+              - { label: "اسم المشروع (عربي)", name: "title_ar", widget: "string" }
+              - { label: "اسم المشروع (إنكليزي)", name: "title_en", widget: "string" }
+              - { label: "الوصف (عربي)", name: "desc_ar", widget: "text" }
+              - { label: "الوصف (إنكليزي)", name: "desc_en", widget: "text" }
+              - { label: "شارة النوع (مثال: Flutter Mobile)", name: "badge", widget: "string", default: "Web App" }
+              - { label: "أيقونة FontAwesome (مثال: fa-solid fa-code)", name: "icon", widget: "string", default: "fa-solid fa-laptop-code" }
+              - { label: "التقنيات المستخدمة (مفصولة بفاصلة ,)", name: "tags", widget: "string" }
+              - { label: "رابط الكود على GitHub", name: "github_url", widget: "string", required: false }
+              - { label: "رابط المعاينة المباشرة (اختياري)", name: "live_url", widget: "string", required: false }

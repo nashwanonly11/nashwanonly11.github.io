@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نشوان سلمان | مطور برمجيات وتطبيقات حديثة</title>
+    <meta name="description" content="الموقع الشخصي لنشوان سلمان - مطور تطبيقات الويب والموبايل وسطح المكتب.">
+
+    <!-- أيقونة المتصفح (Favicon) بشعار NASHWAN CODE -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='42%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23111936'/%3E%3Cstop offset='100%25' stop-color='%23040710'/%3E%3C/radialGradient%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='80' height='80' rx='18' fill='url(%23bg)'/%3E%3Cpath d='M14 55V23l19 26 9-20c3-5 7-6 12-6 5 0 9 2 12 5' fill='none' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M41 47a16 16 0 0 0 25 3' fill='none' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M50 35l-4 4 4 4M57 33l-4 12M60 35l4 4-4 4' fill='none' stroke='%2367e8f9' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- ==================== الخطوط والأيقونات الخارجية ==================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- مكتبة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- مكتبة Tailwind CSS للتنسيق السريع والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ar: ['Cairo', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060911',
+                        surface: '#0d1322',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ربط ملف التنسيقات والأنيميشن المستقل -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-ar antialiased bg-slate-50 text-slate-800 dark:bg-[#060911] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- ==================== شريط تقدم التمرير العلوي ==================== -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
+        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500 shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <!-- ==================== 1. شريط التنقل العلوي الثابت (Navbar) ==================== -->
+    <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-white/80 dark:bg-[#060911]/80 border-b border-slate-200/80 dark:border-white/[0.08] transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+
+                <!-- الشعار واسم الموقع -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-[#080d1c] border border-indigo-500/35 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 group-hover:border-cyan-400/70 transition-all overflow-hidden">
+                        <img src="logo.svg" alt="NASHWAN CODE Logo" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <svg viewBox="0 0 800 800" class="hidden w-full h-full" fill="none" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="navBgGrad" cx="50%" cy="42%" r="65%">
+                                    <stop offset="0%" stop-color="#111936" />
+                                    <stop offset="100%" stop-color="#040710" />
+                                </radialGradient>
+                                <linearGradient id="navNcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#22d3ee" />
+                                    <stop offset="48%" stop-color="#6366f1" />
+                                    <stop offset="100%" stop-color="#c084fc" />
+                                </linearGradient>
+                                <linearGradient id="navCodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#67e8f9" />
+                                    <stop offset="100%" stop-color="#38bdf8" />
+                                </linearGradient>
+                                <filter id="navNeonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                                    <feGaussianBlur stdDeviation="16" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <rect width="800" height="800" fill="url(#navBgGrad)" />
+                            <g stroke-linecap="round" stroke-linejoin="round" filter="url(#navNeonGlow)">
+                                <path d="M 150 530 L 150 225 L 340 490 L 425 295 C 455 240, 498 225, 542 225 C 588 225, 626 244, 654 278"
+                                      stroke="url(#navNcGrad)" stroke-width="44" />
+                                <path d="M 415 455 A 155 155 0 0 0 654 485"
+                                      stroke="url(#navNcGrad)" stroke-width="44" />
+                            </g>
+                            <g stroke="#ffffff" stroke-opacity="0.32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M 150 530 L 150 225 L 340 490 L 425 295 C 455 240, 498 225, 542 225 C 588 225, 626 244, 654 278" />
+                                <path d="M 415 455 A 155 155 0 0 0 654 485" />
+                            </g>
+                            <g stroke="url(#navCodeGrad)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M 505 342 L 462 382 L 505 422" />
+                                <path d="M 570 322 L 535 442" />
+                                <path d="M 600 342 L 643 382 L 600 422" />
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col" dir="ltr">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                            NASHWAN <span class="text-indigo-600 dark:text-cyan-400">CODE</span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+                    <a href="#home" data-section="home" class="nav-link active px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all" data-i18n="nav.home">الرئيسية</a>
+                    <a href="#about" data-section="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all" data-i18n="nav.about">من أنا</a>
+                    <a href="#skills" data-section="skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all" data-i18n="nav.skills">مهاراتي</a>
+                    <a href="#projects" data-section="projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all" data-i18n="nav.projects">أعمالي</a>
+                    <a href="#repositories" data-section="repositories" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all" data-i18n="nav.repos">مستودعاتي</a>
+                    <a href="#contact" data-section="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all" data-i18n="nav.contact">تواصل معي</a>
+                </nav>
+
+                <!-- أزرار التحكم -->
+                <div class="flex items-center gap-2">
+                    <button id="lang-toggle" type="button" aria-label="Switch Language" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/[0.08] transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-globe text-indigo-500 dark:text-cyan-400"></i>
+                        <span id="lang-toggle-label">EN</span>
+                    </button>
+
+                    <button id="theme-toggle" type="button" aria-label="Toggle Theme" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center transition-all">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+
+                    <a href="https://github.com/nashwanonly11" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="hidden sm:flex w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/[0.08] items-center justify-center transition-all">
+                        <i class="fa-brands fa-github text-base"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center transition-all">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة التنقل المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#060911]/95 backdrop-blur-xl">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]" data-i18n="nav.home">الرئيسية</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]" data-i18n="nav.about">من أنا</a>
+                <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]" data-i18n="nav.skills">مهاراتي</a>
+                <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]" data-i18n="nav.projects">أعمالي</a>
+                <a href="#repositories" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]" data-i18n="nav.repos">مستودعاتي</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06]" data-i18n="nav.contact">تواصل معي</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. القسم الرئيسي الترحيبي (Hero Section) ==================== -->
+        <section id="home" class="relative overflow-hidden bg-dot-grid pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-200/70 dark:border-white/[0.06]">
+            <!-- هالات Aurora المضيئة المتحركة -->
+            <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <div class="aurora-orb-1 absolute -top-24 left-1/4 w-[520px] h-[380px] bg-indigo-500/20 dark:bg-indigo-600/25 rounded-full blur-[120px]"></div>
+                <div class="aurora-orb-2 absolute bottom-0 right-1/4 w-[440px] h-[340px] bg-cyan-500/15 dark:bg-cyan-500/20 rounded-full blur-[110px]"></div>
+                <div class="aurora-orb-3 absolute top-1/3 left-1/2 -translate-x-1/2 w-[360px] h-[260px] bg-violet-500/15 dark:bg-violet-600/20 rounded-full blur-[100px]"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                    <!-- العمود النصي التعريفي -->
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-start">
+                        <h1 class="hero-stagger text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]" style="--delay: 180ms;" data-i18n="hero.name">
+                            نشوان سلمان
+                        </h1>
+
+                        <!-- العنوان الفرعي المتحرك بتأثير الكتابة والمسح (Typewriter) -->
+                        <div class="hero-stagger min-h-[2.25rem] sm:min-h-[2.75rem] flex items-center justify-center lg:justify-start" style="--delay: 280ms;">
+                            <p class="text-xl sm:text-2xl font-extrabold text-shimmer bg-gradient-to-r from-indigo-600 via-cyan-500 to-purple-500 dark:from-cyan-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent inline-flex items-center">
+                                <span id="typewriter-text">مطور برمجيات وتطبيقات حديثة</span>
+                                <span class="typewriter-cursor" aria-hidden="true"></span>
+                            </p>
+                        </div>
+
+                        <p class="hero-stagger text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0" style="--delay: 380ms;" data-i18n="hero.bio">
+                            خريج المعهد التقاني للحاسوب - قسم هندسة البرمجيات (جامعة اللاذقية 2026)، أطور تطبيقات الويب والموبايل وسطح المكتب بتركيز على الأداء والتصميم العصري.
+                        </p>
+
+                        <!-- أزرار الإجراء الرئيسية -->
+                        <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2" style="--delay: 480ms;">
+                            <a href="#projects" class="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 shadow-lg shadow-indigo-600/30 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span data-i18n="hero.ctaPrimary">تصفح أعمالي</span>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-slate-800 dark:text-slate-100 bg-white/80 dark:bg-white/[0.04] border border-slate-300 dark:border-white/[0.12] hover:border-indigo-500 dark:hover:border-cyan-400 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span data-i18n="hero.ctaSecondary">تواصل معي</span>
+                            </a>
+                        </div>
+
+                        <!-- أيقونات التواصل السريع -->
+                        <div class="hero-stagger flex items-center justify-center lg:justify-start gap-3 pt-2" style="--delay: 580ms;">
+                            <a href="https://github.com/nashwanonly11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white hover:border-indigo-500/50 hover:-translate-y-1 flex items-center justify-center transition-all">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                            <a href="mailto:nashwanonly11@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white hover:border-indigo-500/50 hover:-translate-y-1 flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-envelope text-base"></i>
+                            </a>
+                            <a href="https://wa.me/963934111954" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:border-emerald-500/50 hover:-translate-y-1 flex items-center justify-center transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                            <a href="https://nashwancode.me" target="_blank" rel="noopener noreferrer" aria-label="Website" class="w-10 h-10 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/50 hover:-translate-y-1 flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-globe text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- العمود البصري: نافذة محرر أكواد تفاعلية (VS Code + 3D Tilt) -->
+                    <div class="lg:col-span-6 hero-stagger tilt-wrapper" style="--delay: 320ms;">
+                        <div id="vscode-tilt" class="tilt-card relative">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500/35 via-cyan-500/25 to-purple-500/35 rounded-2xl blur-xl opacity-70"></div>
+                            <div dir="ltr" class="relative rounded-2xl bg-[#0d1117]/95 backdrop-blur-xl border border-slate-700/70 shadow-2xl overflow-hidden text-left">
+                                <div class="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-white/[0.08]">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                                        <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                                        <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs font-mono">
+                                        <span class="px-2.5 py-1 rounded-md bg-[#0d1117] text-cyan-400 border border-white/[0.08] flex items-center gap-1.5">
+                                            <i class="fa-brands fa-react text-cyan-400"></i> developer.js
+                                        </span>
+                                        <span class="px-2.5 py-1 rounded-md text-slate-500 hidden sm:inline">App.jsx</span>
+                                    </div>
+                                    <span class="text-[11px] font-mono text-slate-500">UTF-8</span>
+                                </div>
+
+                                <div class="p-5 font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto min-h-[296px]">
+                                    <div class="grid grid-cols-[1.75rem_1fr] gap-3">
+                                        <div class="text-slate-600 select-none text-right">
+                                            1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11
+                                        </div>
+                                        <pre class="text-slate-300 m-0"><code id="typed-code"></code><span class="typing-cursor" aria-hidden="true"></span></pre>
+                                    </div>
+                                </div>
+
+                                <div class="px-4 py-2 bg-[#161b22] border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-slate-400">
+                                    <span class="flex items-center gap-1.5 text-emerald-400">
+                                        <i class="fa-solid fa-code-branch"></i> main
+                                    </span>
+                                    <span class="text-slate-500">nashwancode.me</span>
+                                    <span>JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. قسم "من أنا" والتعليم (Bento Grid) ==================== -->
+        <section id="about" class="py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="reveal max-w-2xl mb-12">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20 mb-3" data-i18n="about.badge">نبذة شخصية</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="about.title">من أنا</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <div class="reveal spotlight-card md:col-span-7 p-7 rounded-2xl bg-white dark:bg-[#0d1322]/80 backdrop-blur-md border border-slate-200 dark:border-white/[0.08] shadow-sm" style="--reveal-delay: 60ms;">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="about.overviewTitle">نظرة عامة</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base" data-i18n="about.overviewText">
+                            خريج المعهد التقاني للحاسوب - قسم هندسة البرمجيات (جامعة اللاذقية 2026)، أطور تطبيقات الويب والموبايل وسطح المكتب بتركيز على الأداء والتصميم العصري، مع خبرة عملية في صيانة وحل مشاكل الحاسوب والأنظمة.
+                        </p>
+                    </div>
+
+                    <div class="reveal spotlight-card md:col-span-5 p-7 rounded-2xl bg-white dark:bg-[#0d1322]/80 backdrop-blur-md border border-slate-200 dark:border-white/[0.08] shadow-sm" style="--reveal-delay: 140ms;">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4" data-i18n="about.eduTitle">التعليم والشهادات</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="about.degreeTitle">المعهد التقاني للحاسوب - هندسة البرمجيات</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="about.degreePlace">جامعة اللاذقية (2026)</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="about.icdlTitle">شهادة ICDL الدولية</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="about.icdlGrade">الرخصة الدولية لقيادة الحاسوب</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="about.itTitle">صيانة وحل مشاكل الحاسوب والأنظمة</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="about.itDesc">خبرة عملية في العتاد وأنظمة التشغيل</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal spotlight-card md:col-span-12 p-7 rounded-2xl bg-white dark:bg-[#0d1322]/80 backdrop-blur-md border border-slate-200 dark:border-white/[0.08] shadow-sm" style="--reveal-delay: 220ms;">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-5" data-i18n="about.focusTitle">مجالات التركيز</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] flex items-center gap-3.5 hover:-translate-y-0.5 transition-transform">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-window-maximize"></i>
+                                </div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-200" data-i18n="about.focus1">تطوير الويب والواجهات الحديثة</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] flex items-center gap-3.5 hover:-translate-y-0.5 transition-transform">
+                                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                </div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-200" data-i18n="about.focus2">تطبيقات الموبايل وسطح المكتب</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] flex items-center gap-3.5 hover:-translate-y-0.5 transition-transform">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                                </div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-200" data-i18n="about.focus3">صيانة وحل مشاكل الحاسوب والأنظمة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. قسم المهارات التقنية (Skills Section) ==================== -->
+        <section id="skills" class="py-20 bg-slate-100/70 dark:bg-white/[0.015] border-y border-slate-200/70 dark:border-white/[0.06]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="reveal max-w-2xl mb-12">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20 mb-3" data-i18n="skills.badge">التقنيات والأدوات</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="skills.title">المهارات التقنية</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="reveal spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08]" style="--reveal-delay: 60ms;">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="skills.catWeb">الويب والواجهات</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-js text-amber-400"></i> JavaScript</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-react text-cyan-400"></i> React</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-wind text-sky-400"></i> Tailwind CSS</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-bootstrap text-purple-500"></i> Bootstrap</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08]" style="--reveal-delay: 140ms;">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="skills.catMobile">الموبايل وسطح المكتب</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-feather text-sky-400"></i> Flutter</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-atom text-cyan-400"></i> Electron</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-bolt text-blue-400"></i> Capacitor</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08]" style="--reveal-delay: 220ms;">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="skills.catCore">البرمجة والأنظمة</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-code text-blue-500"></i> C++</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-java text-red-500"></i> Java</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-php text-indigo-400"></i> PHP</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-database text-emerald-500"></i> SQL</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-linux text-amber-400"></i> Linux</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-git-alt text-orange-500"></i> Git</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-brands fa-github text-slate-700 dark:text-white"></i> GitHub</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08]" style="--reveal-delay: 300ms;">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="skills.catTools">أدوات الذكاء الاصطناعي والتصميم</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-sparkles text-blue-400"></i> Google AI Studio</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-robot text-indigo-400"></i> GitHub Copilot</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-palette text-cyan-400"></i> Canva</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-comments text-emerald-400"></i> ChatGPT</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-star text-purple-400"></i> Gemini</span>
+                            <span class="skill-badge px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/[0.08] flex items-center gap-2"><i class="fa-solid fa-diagram-project text-rose-400"></i> <span data-i18n="skills.n8n">n8n (أساسيات)</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. قسم أبرز المشاريع (Featured Projects) ==================== -->
+        <section id="projects" class="py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="reveal max-w-2xl mb-12">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20 mb-3" data-i18n="projects.badge">مشاريع مختارة</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="projects.title">أبرز أعمالي</h2>
+                </div>
+
+                <!-- حاوية المشاريع: تتحدث تلقائياً من data/content.json -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article class="reveal spotlight-card group flex flex-col rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] hover:-translate-y-1.5 transition-all duration-300" style="--reveal-delay: 60ms;">
+                        <div class="h-40 bg-gradient-to-br from-indigo-600/90 to-blue-700/90 p-6 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-calculator text-5xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="absolute top-3.5 end-3.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/30 text-white backdrop-blur-md">Desktop &amp; Android</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Mega Accounting</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-1" data-i18n="projects.p1Desc">
+                                نظام محاسبة وإدارة مصاريف متكامل يعمل على سطح المكتب (Electron) مع قاعدة بيانات محلية وعلى أندرويد (Capacitor).
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">Electron</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-300">Capacitor</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">React</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">Local DB</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+                                <a href="https://github.com/nashwanonly11" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.12] transition-colors">
+                                    <i class="fa-brands fa-github"></i>
+                                    <span data-i18n="projects.viewCode">عرض الكود</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="reveal spotlight-card group flex flex-col rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] hover:-translate-y-1.5 transition-all duration-300" style="--reveal-delay: 160ms;">
+                        <div class="h-40 bg-gradient-to-br from-blue-600/90 to-cyan-600/90 p-6 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-wallet text-5xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="absolute top-3.5 end-3.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/30 text-white backdrop-blur-md">Flutter Mobile</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2" data-i18n="projects.p2Title">تطبيق إدارة المصاريف الشخصية</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-1" data-i18n="projects.p2Desc">
+                                تطبيق موبايل مبني بـ Flutter لإدارة الصندوق والمصاريف مع دعم العملتين (الدولار والليرة السورية) وسعر صرف مخصص.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-300">Flutter</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">Dart</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">USD &amp; SYP</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+                                <a href="https://github.com/nashwanonly11" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.12] transition-colors">
+                                    <i class="fa-brands fa-github"></i>
+                                    <span data-i18n="projects.viewCode">عرض الكود</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="reveal spotlight-card group flex flex-col rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] hover:-translate-y-1.5 transition-all duration-300" style="--reveal-delay: 260ms;">
+                        <div class="h-40 bg-gradient-to-br from-slate-800 to-indigo-900 p-6 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-laptop-code text-5xl text-white/90 group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="absolute top-3.5 end-3.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/30 text-white backdrop-blur-md">GitHub Pages</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2" data-i18n="projects.p3Title">مشاريع الويب (nashwancode.me)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-1" data-i18n="projects.p3Desc">
+                                مجموعة من تطبيقات ومواقع الويب التفاعلية المستضافة عبر GitHub Pages بتصاميم عصرية ومتجاوبة.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">Tailwind CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-300">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">GitHub API</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100 dark:border-white/[0.06]">
+                                <a href="https://nashwancode.me" target="_blank" rel="noopener noreferrer" class="btn-sheen flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span data-i18n="projects.liveDemo">زيارة الموقع</span>
+                                </a>
+                                <a href="https://github.com/nashwanonly11/nashwanonly11.github.io" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.12] transition-colors">
+                                    <i class="fa-brands fa-github"></i>
+                                    <span data-i18n="projects.viewCode">عرض الكود</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. قسم مستودعات GitHub المباشر (Repositories) ==================== -->
+        <section id="repositories" class="py-20 bg-slate-100/70 dark:bg-white/[0.015] border-y border-slate-200/70 dark:border-white/[0.06]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20 mb-3" data-i18n="repos.badge">مزامنة مباشرة</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="repos.title">مستودعاتي على GitHub</h2>
+                    </div>
+
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-3.5 text-slate-400 text-sm"></i>
+                        <input id="repo-search" type="text" placeholder="ابحث في المستودعات..." data-i18n-placeholder="repos.searchPlaceholder"
+                            class="w-full ps-10 pe-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-white/[0.1] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                    </div>
+                </div>
+
+                <div id="repo-filters" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+                <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] space-y-4">
+                        <div class="h-5 shimmer-box rounded-lg w-1/2"></div>
+                        <div class="h-4 shimmer-box rounded-lg w-full"></div>
+                        <div class="h-4 shimmer-box rounded-lg w-2/3"></div>
+                        <div class="h-9 shimmer-box rounded-xl w-full mt-4"></div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] space-y-4">
+                        <div class="h-5 shimmer-box rounded-lg w-1/2"></div>
+                        <div class="h-4 shimmer-box rounded-lg w-full"></div>
+                        <div class="h-4 shimmer-box rounded-lg w-2/3"></div>
+                        <div class="h-9 shimmer-box rounded-xl w-full mt-4"></div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] space-y-4 hidden lg:block">
+                        <div class="h-5 shimmer-box rounded-lg w-1/2"></div>
+                        <div class="h-4 shimmer-box rounded-lg w-full"></div>
+                        <div class="h-4 shimmer-box rounded-lg w-2/3"></div>
+                        <div class="h-9 shimmer-box rounded-xl w-full mt-4"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 7. قسم التواصل والنموذج التفاعلي (Contact) ==================== -->
+        <section id="contact" class="py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="reveal max-w-2xl mb-12">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20 mb-3" data-i18n="contact.badge">لنتواصل</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="contact.title">تواصل معي</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base" data-i18n="contact.subtitle">
+                        هل لديك فكرة مشروع أو فرصة تعاون؟ يسعدني دائماً التواصل معك والرد في أقرب وقت.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="reveal spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-4" style="--reveal-delay: 60ms;">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="contact.emailLabel">البريد الإلكتروني</p>
+                                    <a id="contact-email-link" href="mailto:nashwanonly11@gmail.com" class="text-sm font-mono font-semibold text-slate-900 dark:text-white hover:text-indigo-500 truncate block" dir="ltr">nashwanonly11@gmail.com</a>
+                                </div>
+                            </div>
+                            <button id="copy-email-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white transition-all shrink-0">
+                                <i class="fa-regular fa-copy"></i>
+                                <span class="ms-1" data-i18n="contact.copy">نسخ</span>
+                            </button>
+                        </div>
+
+                        <div class="reveal spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] flex items-center gap-4" style="--reveal-delay: 120ms;">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="contact.phoneLabel">الهاتف / واتساب</p>
+                                <a id="contact-whatsapp-link" href="https://wa.me/963934111954" target="_blank" rel="noopener noreferrer" class="text-sm font-mono font-semibold text-slate-900 dark:text-white hover:text-emerald-500" dir="ltr">+963 934 111 954</a>
+                            </div>
+                        </div>
+
+                        <div class="reveal spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] flex items-center gap-4" style="--reveal-delay: 180ms;">
+                            <div class="w-11 h-11 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">GitHub</p>
+                                <a href="https://github.com/nashwanonly11" target="_blank" rel="noopener noreferrer" class="text-sm font-mono font-semibold text-slate-900 dark:text-white hover:text-indigo-500" dir="ltr">github.com/nashwanonly11</a>
+                            </div>
+                        </div>
+
+                        <div class="reveal spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08] flex items-center gap-4" style="--reveal-delay: 240ms;">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="contact.websiteLabel">الموقع الإلكتروني</p>
+                                <a href="https://nashwancode.me" target="_blank" rel="noopener noreferrer" class="text-sm font-mono font-semibold text-slate-900 dark:text-white hover:text-cyan-500" dir="ltr">nashwancode.me</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal spotlight-card lg:col-span-7 p-7 sm:p-8 rounded-2xl bg-white dark:bg-[#0d1322]/80 border border-slate-200 dark:border-white/[0.08]" style="--reveal-delay: 160ms;">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2" data-i18n="contact.formName">الاسم الكامل</label>
+                                    <input type="text" id="name" required placeholder="أدخل اسمك" data-i18n-placeholder="contact.formNamePh"
+                                        class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-[#060911] border border-slate-200 dark:border-white/[0.1] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2" data-i18n="contact.formEmail">البريد الإلكتروني</label>
+                                    <input type="email" id="email" required placeholder="example@domain.com" dir="ltr"
+                                        class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-[#060911] border border-slate-200 dark:border-white/[0.1] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2" data-i18n="contact.formMsg">الرسالة</label>
+                                <textarea id="message" rows="4" required placeholder="اكتب تفاصيل مشروعك أو استفسارك..." data-i18n-placeholder="contact.formMsgPh"
+                                    class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-[#060911] border border-slate-200 dark:border-white/[0.1] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all resize-none"></textarea>
+                            </div>
+
+                            <p id="form-error" class="hidden text-xs font-bold text-rose-500"></p>
+
+                            <button type="submit" class="btn-sheen w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 shadow-lg shadow-indigo-600/25 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="contact.formSubmit">إرسال الرسالة</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 8. التذييل السفلي (Footer) ==================== -->
+    <footer class="py-8 bg-white dark:bg-[#060911] border-t border-slate-200/80 dark:border-white/[0.08]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="#home" class="w-9 h-9 rounded-lg bg-[#080d1c] border border-indigo-500/30 flex items-center justify-center overflow-hidden shrink-0 hover:border-cyan-400/60 transition-colors" aria-label="NASHWAN CODE">
+                    <img src="logo.svg" alt="NASHWAN CODE" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg viewBox="0 0 800 800" class="hidden w-full h-full" fill="none" aria-hidden="true">
+                        <rect width="800" height="800" fill="#080d1c" />
+                        <path d="M 150 530 L 150 225 L 340 490 L 425 295 C 455 240, 498 225, 542 225 C 588 225, 626 244, 654 278"
+                              stroke="#6366f1" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M 415 455 A 155 155 0 0 0 654 485"
+                              stroke="#22d3ee" stroke-width="46" stroke-linecap="round" />
+                        <path d="M 505 342 L 462 382 L 505 422 M 570 322 L 535 442 M 600 342 L 643 382 L 600 422"
+                              stroke="#67e8f9" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <p class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+                    <span data-i18n="footer.copy">© 2026 NASHWAN CODE — جميع الحقوق محفوظة</span>
+                    <span class="mx-1.5 text-slate-300 dark:text-slate-700">|</span>
+                    <span class="font-mono text-indigo-600 dark:text-cyan-400">nashwancode.me</span>
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <a href="https://github.com/nashwanonly11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 hover:text-indigo-500 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="mailto:nashwanonly11@gmail.com" aria-label="Email" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 hover:text-indigo-500 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                <a href="#home" aria-label="Back to Top" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center hover:-translate-y-0.5 transition-all">
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة الإشعارات العائمة (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 end-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200">
+        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toast-message" class="text-xs sm:text-sm font-bold"></span>
+    </div>
+
+    <!-- ربط ملف قاموس اللغات وملف البرمجة المستقلين -->
+    <script src="translations.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

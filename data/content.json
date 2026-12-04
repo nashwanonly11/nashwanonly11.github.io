@@ -1,0 +1,41 @@
+{
+  "bio_ar": "خريج المعهد التقاني للحاسوب - قسم هندسة البرمجيات (جامعة اللاذقية 2026)، أطور تطبيقات الويب والموبايل وسطح المكتب بتركيز على الأداء والتصميم العصري.",
+  "bio_en": "Software Engineering graduate from the Technical Computer Institute (Latakia University, 2026). I build web, mobile, and desktop apps focused on performance and modern design.",
+  "email": "nashwanonly11@gmail.com",
+  "whatsapp": "963934111954",
+  "projects": [
+    {
+      "title_ar": "Mega Accounting",
+      "title_en": "Mega Accounting",
+      "desc_ar": "نظام محاسبة وإدارة مصاريف متكامل يعمل على سطح المكتب (Electron) مع قاعدة بيانات محلية وعلى أندرويد (Capacitor).",
+      "desc_en": "Complete accounting and expense management system running on Desktop (Electron) with local storage and Android (Capacitor).",
+      "badge": "Desktop & Android",
+      "icon": "fa-solid fa-calculator",
+      "tags": "Electron, Capacitor, React, Local DB",
+      "github_url": "https://github.com/nashwanonly11",
+      "live_url": ""
+    },
+    {
+      "title_ar": "تطبيق إدارة المصاريف الشخصية",
+      "title_en": "Personal Expense Manager App",
+      "desc_ar": "تطبيق موبايل مبني بـ Flutter لإدارة الصندوق والمصاريف مع دعم العملتين (الدولار والليرة السورية) وسعر صرف مخصص.",
+      "desc_en": "Flutter mobile app for cashbox and expense tracking supporting dual currencies (USD & SYP) with custom exchange rates.",
+      "badge": "Flutter Mobile",
+      "icon": "fa-solid fa-wallet",
+      "tags": "Flutter, Dart, USD & SYP",
+      "github_url": "https://github.com/nashwanonly11",
+      "live_url": ""
+    },
+    {
+      "title_ar": "مشاريع الويب (nashwancode.me)",
+      "title_en": "Web Projects (nashwancode.me)",
+      "desc_ar": "مجموعة من تطبيقات ومواقع الويب التفاعلية المستضافة عبر GitHub Pages بتصاميم عصرية ومتجاوبة.",
+      "desc_en": "A collection of interactive web applications and modern responsive sites hosted on GitHub Pages.",
+      "badge": "GitHub Pages",
+      "icon": "fa-solid fa-laptop-code",
+      "tags": "Tailwind CSS, JavaScript, GitHub API",
+      "github_url": "https://github.com/nashwanonly11/nashwanonly11.github.io",
+      "live_url": "https://nashwancode.me"
+    }
+  ]
+}

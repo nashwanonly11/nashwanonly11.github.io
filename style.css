@@ -1,0 +1,310 @@
+/* =============================================================================
+   ملف التنسيقات الرئيسي (style.css) - موقع NASHWAN CODE
+   يحتوي على التنسيقات المخصصة، التأثيرات الحركية (Animations)،
+   بطاقات الإضاءة التفاعلية (Spotlight)، واحترام تفضيلات تقليل الحركة.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------
+   1. الخلفية النقطية وشريط التمرير المخصص (Base & Scrollbar)
+   ----------------------------------------------------------------- */
+html {
+    scroll-padding-top: 5rem;
+}
+
+.bg-dot-grid {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+    background-size: 26px 26px;
+}
+
+.dark .bg-dot-grid {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+    background-size: 26px 26px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.35);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.65);
+}
+
+/* -----------------------------------------------------------------
+   2. حركة الهالات الضوئية في الخلفية (Aurora Floating Orbs)
+   ----------------------------------------------------------------- */
+@keyframes auroraFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(45px, -30px) scale(1.08); }
+    66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+
+@keyframes auroraFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-50px, 35px) scale(1.1); }
+    66% { transform: translate(35px, -25px) scale(0.92); }
+}
+
+@keyframes auroraFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, 30px) scale(1.06); }
+}
+
+.aurora-orb-1 { animation: auroraFloat1 14s ease-in-out infinite; }
+.aurora-orb-2 { animation: auroraFloat2 18s ease-in-out infinite; }
+.aurora-orb-3 { animation: auroraFloat3 16s ease-in-out infinite; }
+
+/* -----------------------------------------------------------------
+   3. انيميشن دخول عناصر الهيرو ولمعان النص المتدرج (Hero & Shimmer)
+   ----------------------------------------------------------------- */
+@keyframes heroReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.hero-stagger {
+    opacity: 0;
+    animation: heroReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes gradientShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.text-shimmer {
+    background-size: 220% auto;
+    animation: gradientShimmer 5s linear infinite;
+}
+
+/* -----------------------------------------------------------------
+   4. تأثير اللمعان الضوئي القطري على الأزرار (CTA Light Sheen)
+   ----------------------------------------------------------------- */
+.btn-sheen {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-sheen::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.32) 50%,
+        transparent 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+    left: 135%;
+}
+
+/* -----------------------------------------------------------------
+   5. بطاقات الإضاءة التفاعلية التي تتبع الماوس (Spotlight Cards)
+   ----------------------------------------------------------------- */
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+.spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        520px circle at var(--mouse-x) var(--mouse-y),
+        rgba(99, 102, 241, 0.14),
+        transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+        360px circle at var(--mouse-x) var(--mouse-y),
+        rgba(56, 189, 248, 0.65),
+        rgba(99, 102, 241, 0.4) 30%,
+        transparent 60%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+    opacity: 1;
+}
+
+.spotlight-card > * {
+    position: relative;
+    z-index: 3;
+}
+
+/* -----------------------------------------------------------------
+   6. نظام ظهور العناصر عند التمرير (Scroll Reveal)
+   ----------------------------------------------------------------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+    transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* -----------------------------------------------------------------
+   7. الإمالة ثلاثية الأبعاد ومؤشرات الكتابة (3D Tilt & Cursors)
+   ----------------------------------------------------------------- */
+.tilt-wrapper {
+    perspective: 1100px;
+}
+
+.tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+@keyframes cursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background-color: #38bdf8;
+    vertical-align: middle;
+    margin-left: 3px;
+    border-radius: 1px;
+    animation: cursorBlink 0.9s infinite;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.25em;
+    background: linear-gradient(180deg, #6366f1, #38bdf8);
+    border-radius: 9999px;
+    margin-inline-start: 6px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.85), 0 0 22px rgba(99, 102, 241, 0.55);
+    animation: cursorBlink 0.8s steps(2, start) infinite;
+    flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------------
+   8. شارات المهارات وتأثير التحميل (Skill Badges & Skeleton)
+   ----------------------------------------------------------------- */
+.skill-badge {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.35);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+@keyframes skeletonShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.shimmer-box {
+    background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.6s infinite linear;
+}
+
+/* -----------------------------------------------------------------
+   9. الرابط النشط في الشريط العلوي وتأثير تبديل اللغة
+   ----------------------------------------------------------------- */
+.nav-link.active {
+    color: #4f46e5;
+    background-color: rgba(99, 102, 241, 0.1);
+}
+
+.dark .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(99, 102, 241, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.35);
+}
+
+body.lang-switching main {
+    opacity: 0.45;
+    filter: blur(2px);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+main {
+    transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+/* -----------------------------------------------------------------
+   10. احترام تفضيل تقليل الحركة للمستخدمين (Accessibility)
+   ----------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .hero-stagger, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
