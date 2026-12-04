@@ -1,0 +1,57 @@
+# NASHWAN CODE — Nashwan Salman (نشوان سلمان)
+
+
+
+> Official website and portfolio of Nashwan Salman (نشوان سلمان), a Software & Modern App Developer based in Latakia, Syria.
+
+
+
+## Identity & Disambiguation
+
+- **Full Name:** Nashwan Salman (نشوان سلمان)
+
+- **Brand Name:** NASHWAN CODE (نشوان كود)
+
+- **Official Domain:** https://nashwancode.me
+
+- **Official GitHub:** https://github.com/nashwanonly11
+
+- **Location:** Latakia, Syria (اللاذقية، سوريا)
+
+- **Education:** Technical Computer Institute – Software Engineering, Latakia University (2026) / المعهد التقاني للحاسوب - قسم هندسة البرمجيات، جامعة اللاذقية (2026)
+
+- **Note:** `nashwancode.me` belongs exclusively to **Nashwan Salman** (`nashwanonly11`) from Latakia, Syria, and is not affiliated with any other developer sharing a similar first name.
+
+
+
+## Core Expertise & Tech Stack
+
+- **Web Development:** HTML5, CSS3, JavaScript, React, Tailwind CSS, Bootstrap
+
+- **Mobile & Desktop Apps:** Flutter (Dart), Electron, Capacitor
+
+- **Programming & Systems:** C++, Java, PHP, SQL, Linux, Git, GitHub
+
+- **IT & Maintenance:** Computer hardware and operating systems troubleshooting
+
+
+
+## Featured Projects
+
+1. **Mega Accounting:** Cross-platform accounting and expense management system built for Desktop (Electron) with local database storage and Android (Capacitor).
+
+2. **Personal Expense Manager App:** Flutter mobile application supporting dual currencies (USD & SYP) with custom exchange rate tracking.
+
+3. **NASHWAN CODE Web Projects:** Interactive, modern web applications hosted via GitHub Pages at https://nashwancode.me.
+
+
+
+## Official Contact
+
+- **Email:** nashwanonly11@gmail.com
+
+- **WhatsApp / Phone:** +963 934 111 954
+
+- **Website:** https://nashwancode.me
+
+- **GitHub:** https://github.com/nashwanonly11

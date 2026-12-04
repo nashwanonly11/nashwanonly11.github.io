@@ -1,0 +1,17 @@
+# السماح لجميع محركات البحث ومحركات الذكاء الاصطناعي بأرشفة الموقع
+
+User-agent: *
+
+Allow: /
+
+
+
+# منع أرشفة لوحة التحكم
+
+Disallow: /admin/
+
+
+
+# خريطة الموقع الرسمية
+
+Sitemap: https://nashwancode.me/sitemap.xml
